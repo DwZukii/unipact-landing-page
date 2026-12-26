@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from "react";
 // Every ambient video on the page, so turning the sound on for one can mute the rest.
 const videos = new Set<HTMLVideoElement>();
 
-// The behaviour shared by the site's looping videos (CreatorClip on /sme, CrmDemo on the
-// homepage). A video plays muted while at least half of it is on screen and pauses when
+// The behaviour shared by the site's looping videos (CreatorClip on /sme, DemoVideo on
+// the homepage). A video plays muted while at least half of it is on screen and pauses when
 // scrolled away; with preload="none" nothing is downloaded until then. With reduced motion
 // or data saver on, it waits for a tap instead of playing by itself.
 export function useAmbientVideo() {

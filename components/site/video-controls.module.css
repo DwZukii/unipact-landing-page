@@ -3,6 +3,7 @@
     --at: 0%;
     position: absolute;
     inset: 0;
+    container-type: inline-size;
 }
 
 .picture {
@@ -235,8 +236,8 @@
     }
 }
 
-/* Tall videos on phones: the bar gets its own row above the buttons. */
-@media (max-width: 699px) {
+/* Narrow videos, by their own width: the bar gets its own row above the buttons. */
+@container (max-width: 479px) {
     .panel {
         right: 8px;
         bottom: 8px;
@@ -253,6 +254,14 @@
 
     .time {
         justify-self: end;
+    }
+}
+
+/* Very narrow ones: a smaller time, so it stays clear of the buttons. */
+@container (max-width: 319px) {
+    .time {
+        padding: 0 2px;
+        font-size: 0.75rem;
     }
 }
 

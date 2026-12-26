@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ChevronDown, CircleCheck, Globe, Store, type LucideIcon } from "lucide-react";
 import ContactForm from "@/components/site/ContactForm";
-import CrmDemo from "./CrmDemo";
+import DemoVideo, { type Demo } from "./DemoVideo";
 import ProtectionsRow from "./ProtectionsRow";
 import VideoStill from "./VideoStill";
 import SplitWords from "@/components/motion/SplitWords";
@@ -117,32 +117,55 @@ const PROOF_STATS = [
   { value: "RM 3,000", label: "Saved per year on CRM licences" },
 ];
 
+// The manager's side is on a laptop and the agent's on a phone.
+const CRM_DEMO: Demo = {
+  title: "CRM demo",
+  seconds: 40,
+  label:
+    "Animated demo of the CRM. A manager adds a messy spreadsheet on a laptop, and the CRM finds 1,284 valid phone numbers. The manager shares 50 with one agent. On a phone, the agent calls with one tap, writes a note and sends a WhatsApp follow-up. The manager’s totals update as the agent works.",
+  alt: "The CRM on a manager’s laptop and an agent’s phone, with each call and message the agent saves flying to the manager’s totals.",
+  video: { src: "/videos/crm-demo.mp4", still: "/videos/crm-demo.webp", width: 1440, height: 810 },
+  phone: { src: "/videos/crm-demo-tall.mp4", still: "/videos/crm-demo-tall.webp", width: 720, height: 1280 },
+};
+
 type Delivered = {
   title: string;
   client: string;
   text: string;
-  image: { src: string; alt: string };
+  /** What in the video is not the client's own. */
+  note: string;
+  demo: Demo;
 };
 
-// Phone screenshots, 780 x 1120. The RSVP one is cropped below the bank's logo, as the
-// bank is not named on this site.
+// The bank is not named on this site, so the RSVP demo runs on a made-up event. The invite's
+// real couple, family, venue and date are all replaced.
 const DELIVERED: Delivered[] = [
   {
     title: "Event RSVP and check-in system",
     client: "A major Malaysian bank, for a corporate forum in Kuala Lumpur",
     text: "Guests registered online and got a personal QR pass. On the day, staff checked them in at a kiosk that showed each guest’s table, and a feedback form afterwards fed a two-page report for the organisers.",
-    image: {
-      src: "/work/rsvp-event-page.webp",
-      alt: "The forum's invitation page on a phone: the title, date, time and venue, with a button to share feedback now the event has ended.",
+    note: "The real system, shown with a sample event and made-up guests.",
+    demo: {
+      title: "RSVP and check-in demo",
+      seconds: 39,
+      label:
+        "Animated demo of the event system. A guest fills in the RSVP form on a phone and gets a pass with a QR code. At the door, a kiosk scans the code and shows the guest’s table, and the phone confirms the check-in. A laptop counts each guest as they arrive. Afterwards a guest rates the event, and the answers become a two-page report.",
+      alt: "The event system on every screen: the kiosk welcoming a guest to Table 5, the staff guest list on a laptop, the QR pass on a phone and the printed two-page report.",
+      video: { src: "/videos/rsvp-demo.mp4", still: "/videos/rsvp-demo.webp", width: 864, height: 1080 },
     },
   },
   {
     title: "Animated wedding e-invite",
     client: "A Malaysian couple",
     text: "Guests open an envelope on their phone to music, then scroll through the programme, a countdown, the venue on Google Maps and Waze, and an RSVP form that fills a Google Sheet. Shared as one WhatsApp link.",
-    image: {
-      src: "/work/wedding-invite.webp",
-      alt: "The invite's first screen on a phone: a sealed envelope among roses, and a button inviting guests to tap it open.",
+    note: "The real invite, with the names and details changed. The chat, map and guest list are drawn for the video.",
+    demo: {
+      title: "Wedding e-invite demo",
+      seconds: 35,
+      label:
+        "Animated demo of the wedding e-invite. One link lights up a wall of phones. A guest taps it in a chat, opens a sealed envelope among roses, and scrolls through a countdown, the programme and a map. The guest replies on the same page, and the answer lands in the couple’s guest list with the others.",
+      alt: "The couple’s guest list on a laptop, with 31 guests coming, and the invite framed in roses on a phone beside it.",
+      video: { src: "/videos/wedding-demo.mp4", still: "/videos/wedding-demo.webp", width: 864, height: 1080 },
     },
   },
 ];
@@ -286,7 +309,7 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
 
           {study ? null : (
             <figure className={styles.proofFigure} data-unmask>
-              <CrmDemo />
+              <DemoVideo {...CRM_DEMO} />
               <figcaption>The real app, running on sample names and numbers.</figcaption>
             </figure>
           )}
@@ -294,21 +317,17 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
           <div className={styles.pipeline}>
             <h3>More delivered work</h3>
             <ul className={styles.delivered}>
-              {DELIVERED.map(({ title, client, text, image }) => (
+              {DELIVERED.map(({ title, client, text, note, demo }) => (
                 <li key={title}>
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    width={780}
-                    height={1120}
-                    sizes="(min-width: 1024px) 220px, (min-width: 640px) 240px, 60vw"
-                    className={styles.phoneShot}
-                  />
+                  <div data-unmask>
+                    <DemoVideo {...demo} />
+                  </div>
                   <div>
                     <span className={styles.deliveredTag}>Delivered</span>
                     <p className={styles.pipelineTitle}>{title}</p>
                     <p className={styles.deliveredClient}>{client}</p>
                     <p className={styles.pipelineText}>{text}</p>
+                    <p className={styles.deliveredNote}>{note}</p>
                   </div>
                 </li>
               ))}

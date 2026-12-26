@@ -320,27 +320,26 @@
     margin-top: 3.5rem;
 }
 
-/* Each delivered project is a row: the phone screenshot, then the story. */
+/* Each delivered project is its demo video, then the story. Two across from tablets up. */
 .navyBand ul.delivered {
     gap: 3rem;
 }
 
 .delivered li {
     display: grid;
-    gap: 1.5rem;
+    gap: 1.25rem;
+    align-content: start;
 }
 
 .delivered li > div {
     min-width: 0;
 }
 
-.phoneShot {
-    display: block;
-    width: 60%;
-    max-width: 240px;
-    height: auto;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 20px;
+.deliveredNote {
+    margin-top: 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.8125rem;
+    line-height: 1.5;
 }
 
 .deliveredTag {
@@ -846,6 +845,11 @@
     .protections {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .navyBand ul.delivered {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+    }
 }
 
 /* From 768px */
@@ -869,23 +873,8 @@
         gap: 2.5rem;
     }
 
-    /* One project per row (the in-progress list below uses three columns). */
     .navyBand ul.delivered {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .delivered li {
-        grid-template-columns: 220px minmax(0, 1fr);
-        gap: 2.5rem;
-        align-items: center;
-    }
-
-    .phoneShot {
-        width: 100%;
-    }
-
-    .delivered .pipelineText {
-        max-width: 36rem;
+        gap: 3rem;
     }
 
     .escrow {
@@ -1181,44 +1170,8 @@
         padding: 0 1.125rem 1.125rem;
     }
 
-    /* Delivered work: a small phone screenshot beside the title, the story underneath. */
-    .delivered li {
-        grid-template-columns: 104px minmax(0, 1fr);
-        gap: 0 1rem;
-        align-items: start;
-    }
-
-    .delivered li > div {
-        display: contents;
-    }
-
-    .phoneShot {
-        grid-row: 1 / span 4;
-        width: 100%;
-        border-radius: 12px;
-    }
-
-    .delivered .deliveredTag {
-        grid-column: 2;
-        justify-self: start;
-    }
-
-    .delivered .pipelineTitle,
-    .delivered .deliveredClient {
-        grid-column: 2;
-    }
-
-    .delivered .pipelineText {
-        grid-column: 1 / -1;
-        margin-top: 0.875rem;
-    }
-
-    .navyBand ul.delivered {
-        gap: 2.25rem;
-    }
-
     /* In-progress items with a screenshot: a small picture beside the tag and title,
-       the description underneath, as for the delivered projects above. */
+       the description underneath. */
     .pipelineWithShot {
         display: grid;
         grid-template-columns: 128px minmax(0, 1fr);

@@ -178,14 +178,19 @@ export default function VideoControls({
         >
           {running ? <Pause size={20} aria-hidden="true" /> : <Play size={20} aria-hidden="true" />}
         </button>
-        <button type="button" className={styles.button} onClick={() => skip(-SKIP)} aria-label={`Back ${SKIP} seconds`}>
+        <button
+          type="button"
+          className={styles.button}
+          onClick={() => skip(-SKIP)}
+          aria-label={`Back ${SKIP} seconds: ${title}`}
+        >
           <Rewind size={20} aria-hidden="true" />
         </button>
         <button
           type="button"
           className={styles.button}
           onClick={() => skip(SKIP)}
-          aria-label={`Forward ${SKIP} seconds`}
+          aria-label={`Forward ${SKIP} seconds: ${title}`}
         >
           <FastForward size={20} aria-hidden="true" />
         </button>

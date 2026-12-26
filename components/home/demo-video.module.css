@@ -1,8 +1,8 @@
-/* CrmDemo: kept out of home.module.css so this client component doesn't pull the page
+/* DemoVideo: kept out of home.module.css so this client component doesn't pull the page
    stylesheet into its own chunk. The controls are in site/video-controls.module.css. */
 .frame {
     position: relative;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: var(--ratio);
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 16px;
@@ -28,10 +28,10 @@
     visibility: hidden;
 }
 
-/* The tall version. The same width is in CrmDemo.tsx. */
+/* The phone version, if there is one. The same width is in DemoVideo.tsx. */
 @media (max-width: 699px) {
     .frame {
-        aspect-ratio: 9 / 16;
+        aspect-ratio: var(--phone-ratio, var(--ratio));
         border-radius: 20px;
     }
 }
