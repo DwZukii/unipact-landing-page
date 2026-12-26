@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ChevronDown, CircleCheck, Globe, Store, type LucideIcon } from "lucide-react";
 import ContactForm from "@/components/site/ContactForm";
-import WorkScreenshot from "@/components/site/WorkScreenshot";
+import CrmDemo from "./CrmDemo";
 import ProtectionsRow from "./ProtectionsRow";
 import VideoStill from "./VideoStill";
 import SplitWords from "@/components/motion/SplitWords";
@@ -106,8 +106,9 @@ const PROTECTIONS: Point[] = [
   { title: "Nothing shown without your say", text: "Your project only appears in a portfolio with your written approval." },
 ];
 
-// The third figure is read off the screenshot below it, so the page and the picture
-// always agree. (The screenshot shows 157 agents and 19 managers, not the "200 agents"
+// The client's real figures. The third is read off the CRM's own Performance screen (the
+// screenshot on /clients); the demo video below the figures runs on sample data, so its
+// totals are different. (That screen shows 157 agents and 19 managers, not the "200 agents"
 // quoted elsewhere, so that number stays off this page until it is confirmed.)
 const PROOF_STATS = [
   { value: "7", label: "Days, brief to live dashboard" },
@@ -285,13 +286,8 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
 
           {study ? null : (
             <figure className={styles.proofFigure} data-unmask>
-              <WorkScreenshot
-                name="crm-performance"
-                wideHeight={877}
-                className={styles.proofShot}
-                alt="The CRM's Performance screen: totals of leads assigned, pending, called, and reached by WhatsApp and SMS, above a table of each agent's figures."
-              />
-              <figcaption>The manager&rsquo;s view: every agent&rsquo;s leads and calls in one place. Names are hidden.</figcaption>
+              <CrmDemo />
+              <figcaption>The real app, running on sample names and numbers.</figcaption>
             </figure>
           )}
 

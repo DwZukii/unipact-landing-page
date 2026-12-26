@@ -1,16 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
+import { useAmbientVideo } from "@/components/site/useAmbientVideo";
 import styles from "./clip.module.css";
 
-// Every clip on the page, so turning the sound on for one can mute the rest.
-const clips = new Set<HTMLVideoElement>();
-
-// A short looping clip in a phone frame (or a screen frame when wide). It plays muted while at least half of it is on
-// screen and pauses when scrolled away; nothing is downloaded until then. Tapping the
-// video pauses it, and the speaker button turns the sound on. With reduced motion or
-// data saver on, it waits for a tap instead of playing by itself.
+// A short looping clip in a phone frame (or a screen frame when wide). It plays muted while
+// it is on screen (see useAmbientVideo). Tapping the video pauses it, and the speaker button
+// turns the sound on.
 export default function CreatorClip({
   src,
   poster,
@@ -27,66 +23,7 @@ export default function CreatorClip({
   /** A landscape 16:9 clip in a screen frame, instead of a phone. */
   wide?: boolean;
 }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  // Set when the viewer pauses the clip, so scrolling back doesn't restart it.
-  const pausedByViewer = useRef(false);
-  const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(true);
-
-  useEffect(() => {
-    const video = ref.current;
-    if (!video) return;
-    clips.add(video);
-    video.muted = true;
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (reduceMotion || saveData) return () => void clips.delete(video);
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !pausedByViewer.current) {
-          // Rejected when the browser blocks autoplay (e.g. iPhone low power mode); the
-          // play button stays on the poster.
-          video.play().catch(() => {});
-        } else if (!entry.isIntersecting) {
-          video.pause();
-        }
-      },
-      { threshold: 0.5 },
-    );
-    observer.observe(video);
-    return () => {
-      observer.disconnect();
-      clips.delete(video);
-    };
-  }, []);
-
-  function togglePlay() {
-    const video = ref.current;
-    if (!video) return;
-    if (video.paused) {
-      pausedByViewer.current = false;
-      void video.play();
-    } else {
-      pausedByViewer.current = true;
-      video.pause();
-    }
-  }
-
-  function toggleSound() {
-    const video = ref.current;
-    if (!video) return;
-    const soundOn = video.muted;
-    if (soundOn) {
-      clips.forEach((other) => {
-        if (other !== video) other.muted = true;
-      });
-      pausedByViewer.current = false;
-      if (video.paused) void video.play();
-    }
-    video.muted = !soundOn;
-  }
+  const { ref, playing, setPlaying, muted, setMuted, togglePlay, toggleSound } = useAmbientVideo();
 
   return (
     <div className={`${styles.frame} ${wide ? styles.frameWide : ""}`}>
